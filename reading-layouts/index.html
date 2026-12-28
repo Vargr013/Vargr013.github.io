@@ -7,11 +7,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffe53b,#1c1a0c);--ink:light-dark(#141306,#f6f1d0);--panel:light-dark(#fff,#2a2713);--line:light-dark(#141306,#8d8650);--go:light-dark(#141306,#ffe53b);--goink:light-dark(#fff,#141306);--soft:light-dark(#fff3a0,#38341a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#cde7fb;--ink:#10243a;--panel:#fff;--line:#10243a;--go:#10243a;--goink:#fff;--soft:#e3f1fd}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+#hearts{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#hearts svg{position:absolute;top:100%;animation:rise linear infinite;will-change:transform}
+#hearts path{animation:sway 5s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes rise{to{transform:translateY(calc(-100vh - 120px))}}
+@keyframes sway{from{transform:translateX(-3px) rotate(-12deg)}to{transform:translateX(3px) rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){#hearts svg{animation:none;top:var(--rest)}#hearts path{animation:none}}
 main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(16px,3vw) 48px}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
 header p{margin:0 0 24px;max-width:62ch}
@@ -22,16 +27,16 @@ header p{margin:0 0 24px;max-width:62ch}
 .sheet span{position:absolute;white-space:pre;font-size:.84cqw;line-height:1.15}
 .frame{position:absolute;left:5.2%;top:8.873%;width:41.24%;height:82.25%;outline:max(1px,.085cqw) solid #000;overflow:hidden}
 .frame canvas{position:absolute}
-.drop{position:absolute;left:50%;right:4%;top:9%;bottom:9%;display:flex;flex-direction:column;justify-content:center;gap:12px;color:#141306}
+.drop{position:absolute;left:50%;right:4%;top:9%;bottom:9%;display:flex;flex-direction:column;justify-content:center;gap:12px;color:#10243a}
 .drop b{font-size:clamp(20px,4.2cqw,40px);line-height:1.05;letter-spacing:-.02em}
 .drop small{font-size:14px;line-height:1.4}
 @container (max-width:520px){.drop small{display:none}}
-.over .sheet{outline:4px dashed #141306;outline-offset:-10px}
+.over .sheet{outline:4px dashed #10243a;outline-offset:-10px}
 button,.pick{font:inherit;font-weight:500;min-height:44px;padding:8px 16px;border:2px solid var(--line);background:transparent;color:inherit;border-radius:0;cursor:pointer;position:relative;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 button:disabled{opacity:.45;cursor:default}
 .go,.drop .pick{background:var(--go);color:var(--goink);border-color:var(--go)}
-.drop .pick{align-self:flex-start;background:#141306;color:#fff;border-color:#141306}
-:focus-visible,.pick:focus-within{outline:3px solid light-dark(#1546ff,#9db4ff);outline-offset:2px}
+.drop .pick{align-self:flex-start;background:#10243a;color:#fff;border-color:#10243a}
+:focus-visible,.pick:focus-within{outline:3px solid #d6336c;outline-offset:2px}
 input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .flip:not([hidden]){display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
 .flip output{flex:1;text-align:center;font-variant-numeric:tabular-nums}
@@ -47,16 +52,17 @@ label,legend{font-weight:700;padding:0}
 textarea,input[type=text]{display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:0;background:var(--panel);color:inherit;min-height:44px;resize:vertical}
 fieldset{border:0;margin:0;padding:0}
 fieldset label,.check{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400;cursor:pointer}
-input[type=radio],input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:light-dark(#141306,#ffe53b)}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:#10243a}
 .save{display:grid;gap:8px}
 #notes{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 #notes li,#msg{background:var(--soft);padding:10px 14px;font-size:15px;overflow-wrap:anywhere}
 #notes:empty,#msg:empty{display:none}
 #msg button{min-height:36px;padding:4px 12px;margin-left:8px}
-progress{width:100%;height:10px;accent-color:light-dark(#141306,#ffe53b)}
+progress{width:100%;height:10px;accent-color:#10243a}
 </style>
 </head>
 <body>
+<div id="hearts" aria-hidden="true"></div>
 <main>
 <header>
 <h1>Reading layouts</h1>
@@ -177,6 +183,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 {
 const $ = id => document.getElementById(id);
 const { PDFDocument, StandardFonts, PDFName, PDFDict, PDFArray, PDFStream, PDFRawStream, PDFNumber, decodePDFRawStream, rgb, degrees } = PDFLib;
+
+/* ---------- hearts behind the page: left %, size px, seconds to rise, colour ---------- */
+$('hearts').innerHTML = [[2, 26, 24, '#ff9dbb'], [7, 16, 31, '#fff'], [12, 34, 28, '#ffbfd2'], [19, 18, 22, '#ff7fa6'], [26, 24, 34, '#fff'], [33, 15, 26, '#ff9dbb'], [40, 30, 30, '#ffbfd2'], [47, 18, 23, '#fff'], [54, 22, 33, '#ff7fa6'], [61, 32, 27, '#fff'], [67, 16, 21, '#ff9dbb'], [73, 26, 32, '#ffbfd2'], [80, 20, 25, '#ff7fa6'], [86, 34, 35, '#fff'], [92, 18, 24, '#ff9dbb'], [96, 28, 29, '#ffbfd2']]
+  .map(([x, size, secs, colour], i) => `<svg viewBox="-4 -4 32 32" width="${size}" height="${size}" style="left:${x}%;--rest:${(i * 37 + 8) % 92}%;animation-duration:${secs}s;animation-delay:-${(i * 7.3 % secs).toFixed(1)}s"><path style="animation-delay:-${i % 5}s" fill="${colour}" d="M12 21C5 15.500 1.500 12 1.500 7.700 1.500 4.600 3.900 2.500 6.700 2.500 9 2.500 11 3.700 12 5.800 13 3.700 15 2.500 17.300 2.500 20.100 2.500 22.500 4.600 22.500 7.700 22.500 12 19 15.500 12 21Z"/></svg>`).join('');
 
 /* ---------- the sheet, in points, measured from the top left ---------- */
 const W = 1191, H = 842, GREY = 0.37;
