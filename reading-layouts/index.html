@@ -5,6 +5,7 @@
 <title>Reading layouts</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffe53b,#1c1a0c);--ink:light-dark(#141306,#f6f1d0);--panel:light-dark(#fff,#2a2713);--line:light-dark(#141306,#8d8650);--go:light-dark(#141306,#ffe53b);--goink:light-dark(#fff,#141306);--soft:light-dark(#fff3a0,#38341a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -32,9 +33,10 @@ button:disabled{opacity:.45;cursor:default}
 .drop .pick{align-self:flex-start;background:#141306;color:#fff;border-color:#141306}
 :focus-visible,.pick:focus-within{outline:3px solid light-dark(#1546ff,#9db4ff);outline-offset:2px}
 input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.flip{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.flip:not([hidden]){display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
 .flip output{flex:1;text-align:center;font-variant-numeric:tabular-nums}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs:empty{display:none}
 .tabs div{display:flex;max-width:100%}
 .tabs button{border-width:2px;padding:6px 12px}
 .tabs button:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;max-width:260px;text-align:left}
@@ -42,7 +44,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events
 .tabs [aria-pressed=true]{background:var(--go);color:var(--goink)}
 aside{background:var(--panel);padding:20px;display:grid;gap:18px}
 label,legend{font-weight:700;padding:0}
-textarea,input[type=text]{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:0;background:var(--panel);color:inherit;min-height:44px;resize:vertical}
+textarea,input[type=text]{display:block;width:100%;margin-top:4px;font:inherit;font-weight:400;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:0;background:var(--panel);color:inherit;min-height:44px;resize:vertical}
 fieldset{border:0;margin:0;padding:0}
 fieldset label,.check{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400;cursor:pointer}
 input[type=radio],input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:light-dark(#141306,#ffe53b)}
